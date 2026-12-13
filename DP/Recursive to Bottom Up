@@ -1,0 +1,27 @@
+int solve(vector<int> &nums , int currIdx , int prevIdx){
+        int n = nums.size();
+        if(currIdx == n) return 0;
+
+        if(dp[currIdx][prevIdx] != -1) return dp[currIdx][prevIdx]; 
+
+        int ans = solve(nums , currIdx + 1 , prevIdx);
+        int diff = abs ( nums[currIdx] - nums[prevIdx] );
+
+        if(isPrime.at(diff)){
+            ans = max(ans , 1 + solve(nums , currIdx + 1 , currIdx));
+        }
+
+        return dp[currIdx][prevIdx] = ans;
+    }
+
+int ans = 1;
+        for(int i = 0; i < n ; ++i){
+
+            int fromI = solve(nums , i + 1 , i) + 1;
+            ans = max(ans , fromI);
+
+        }
+        return ans;
+
+Convert the above code into the bottom up approach : ans :: https://leetcode.com/problems/longest-subsequence-with-prime-differences-ii/
+
